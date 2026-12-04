@@ -24,8 +24,8 @@ npm ci
 If you see warnings that `The engine "vscode" appears to be invalid.`, you can ignore these.
 
 Pull requests targeting `main` or `release/*` are validated by GitHub Actions.
-The `CI` and `PR` workflows run lint, formatting checks, compilation, and VSIX
-packaging using Node.js 24.x and upload the packaged extension as an artifact.
+The `CI` workflow runs lint, formatting checks, compilation, and VSIX
+packaging using Node.js 24.x and uploads the packaged extension as an artifact.
 Azure DevOps is used only for the stable and pre-release publishing pipelines.
 
 ### Incremental Build
