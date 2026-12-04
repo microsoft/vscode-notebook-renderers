@@ -1,6 +1,4 @@
-# This yml is used for PRs, pre-release, and release build.
-# We use the github.event_name to determine what started the workflow to determine which
-# situation we are in.
+# Validates pull requests and packages the extension.
 
 name: CI
 
@@ -21,8 +19,12 @@ on:
   workflow_dispatch:
 
 env:
-  NODE_VERSION: 22.15.1
+  NODE_VERSION: 24.x
   NPM_VERSION: 10.9.2
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -53,6 +55,9 @@ jobs:
 
       - run: npm run lint-format
         name: 'Code Format'
+
+      - run: npm run compile
+        name: Compile
 
       - name: Build VSIX
         run: npm run package
