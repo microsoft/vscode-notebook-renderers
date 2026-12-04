@@ -4,7 +4,7 @@
 
 ### Prerequisites
 
-1. [Node.js](https://nodejs.org/) 22.15.1
+1. [Node.js](https://nodejs.org/) 24.x
 1. npm 10.9.2
 1. Windows, macOS, or Linux
 1. [Visual Studio Code](https://code.visualstudio.com/)
@@ -22,6 +22,11 @@ npm ci
 ```
 
 If you see warnings that `The engine "vscode" appears to be invalid.`, you can ignore these.
+
+Pull requests targeting `main` or `release/*` are validated by GitHub Actions.
+The `CI` workflow runs lint, formatting checks, compilation, and VSIX
+packaging using Node.js 24.x and uploads the packaged extension as an artifact.
+Azure DevOps is used only for the stable and pre-release publishing pipelines.
 
 ### Incremental Build
 
