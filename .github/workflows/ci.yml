@@ -56,7 +56,7 @@ jobs:
       - run: npm run lint-format
         name: 'Code Format'
 
-      - run: npm run compile
+      - run: npm run compile:extension
         name: Compile
 
       - name: Build VSIX
